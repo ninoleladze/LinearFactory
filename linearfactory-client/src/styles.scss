@@ -1,0 +1,56 @@
+@import 'ng-zorro-antd/ng-zorro-antd.dark.min.css';
+@import 'styles/variables';
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: $bg-primary;
+  color: $text-primary;
+  overflow-x: hidden;
+}
+
+.ant-layout { background: $bg-primary; }
+.ant-layout-sider { background: $bg-sidebar !important; border-right: 1px solid rgba(255,255,255,0.06); }
+.ant-menu-dark { background: transparent; }
+.ant-menu-dark .ant-menu-item-selected { background: rgba(24,144,255,0.15) !important; border-right: 3px solid $primary; }
+
+.ant-card {
+  background: $bg-card;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  &:hover { border-color: rgba(24,144,255,0.2); box-shadow: $shadow-hover; transform: translateY(-2px); }
+}
+.ant-card-head { border-bottom: 1px solid rgba(255,255,255,0.06); color: $text-primary; }
+
+.ant-table { background: $bg-card; border-radius: 12px; overflow: hidden; }
+.ant-table-thead > tr > th { background: rgba(24,144,255,0.08) !important; color: $text-secondary !important; font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.5px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.ant-table-tbody > tr > td { border-bottom: 1px solid rgba(255,255,255,0.04); }
+.ant-table-tbody > tr:hover > td { background: rgba(24,144,255,0.04) !important; }
+
+.ant-btn-primary { background: $gradient-accent; border: none; border-radius: 8px; font-weight: 600; height: 40px; box-shadow: $shadow-glow-blue; }
+.ant-input, .ant-select-selector, .ant-picker { background: rgba(255,255,255,0.04) !important; border: 1px solid rgba(255,255,255,0.1) !important; border-radius: 8px !important; color: $text-primary !important; }
+.ant-tag { border-radius: 6px; font-weight: 500; border: none; padding: 2px 10px; }
+.ant-modal-content { background: $bg-card; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; }
+
+.status-running { background: rgba(82,196,26,0.15); color: $status-running; }
+.status-idle { background: rgba(250,173,20,0.15); color: $status-idle; }
+.status-maintenance { background: rgba(24,144,255,0.15); color: $status-maintenance; }
+.status-offline { background: rgba(255,77,79,0.15); color: $status-offline; }
+.status-completed { background: rgba(82,196,26,0.15); color: $status-completed; }
+.status-pending { background: rgba(250,173,20,0.15); color: $status-pending; }
+.status-cancelled { background: rgba(255,77,79,0.15); color: $status-cancelled; }
+.status-draft { background: rgba(140,140,140,0.15); color: $status-draft; }
+.status-shipped { background: rgba(19,194,194,0.15); color: $status-shipped; }
+
+.page-container { padding: 24px; animation: fadeIn 0.4s ease; }
+.page-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; h1 { font-size:28px; font-weight:700; color:$text-primary; margin:0; } }
+.stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-bottom:24px; }
+.stat-card { background:$gradient-card; border:1px solid rgba(255,255,255,0.06); border-radius:12px; padding:20px; transition:all 0.3s ease; &:hover { transform:translateY(-4px); box-shadow:$shadow-hover; } .stat-value { font-size:32px; font-weight:700; color:$text-primary; } .stat-label { font-size:13px; color:$text-secondary; text-transform:uppercase; letter-spacing:0.5px; margin-top:4px; } }
+
+@keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: $bg-primary; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }

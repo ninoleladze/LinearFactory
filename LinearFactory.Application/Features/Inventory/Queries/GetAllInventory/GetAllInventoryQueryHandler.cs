@@ -1,0 +1,29 @@
+using AutoMapper;
+using LinearFactory.Application.Interfaces;
+using LinearFactory.Application.DTOs;
+
+using MediatR;
+using Microsoft.EntityFrameworkCore;
+
+namespace LinearFactory.Application.Features.Inventory.Queries.GetAllInventory;
+
+public class GetAllInventoryQueryHandler : IRequestHandler<GetAllInventoryQuery, List<InventoryItemDto>>
+{
+    private readonly IApplicationDbContext _context;
+    private readonly IMapper _mapper;
+
+    public GetAllInventoryQueryHandler(IApplicationDbContext context, IMapper mapper)
+    {
+        _context = context;
+        _mapper = mapper;
+    }
+
+    public async Task<List<InventoryItemDto>> Handle(GetAllInventoryQuery request, CancellationToken cancellationToken)
+    {
+        var items = await _context.InventoryItems
+            .Include(i => i.Product)
+            .Include(i => i.WarehouseZone).ThenInclude(z => z.Warehouse)
+            .ToListAsync(cancellationToken);
+        return _mapper.Map<List<InventoryItemDto>>(items);
+    }
+}

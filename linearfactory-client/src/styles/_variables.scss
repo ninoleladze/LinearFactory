@@ -1,0 +1,46 @@
+// ── Primary: Industrial Blue ──
+$primary: #1890ff;
+$primary-dark: #0050b3;
+$primary-light: #40a9ff;
+
+// ── Accent: Automotive Orange ──
+$accent: #fa8c16;
+$accent-dark: #d46b08;
+$accent-light: #ffc069;
+
+// ── Background: Dark Factory ──
+$bg-primary: #0a0e17;
+$bg-secondary: #111827;
+$bg-card: #1a2332;
+$bg-card-hover: #1f2d40;
+$bg-sidebar: #0d1321;
+
+// ── Text ──
+$text-primary: #e5e7eb;
+$text-secondary: #9ca3af;
+$text-muted: #6b7280;
+
+// ── Status Colors ──
+$status-running: #52c41a;
+$status-idle: #faad14;
+$status-maintenance: #1890ff;
+$status-offline: #ff4d4f;
+$status-completed: #52c41a;
+$status-pending: #faad14;
+$status-cancelled: #ff4d4f;
+$status-draft: #8c8c8c;
+$status-shipped: #13c2c2;
+$status-delivered: #52c41a;
+
+// ── Gradients ──
+$gradient-header: linear-gradient(135deg, #0d1321 0%, #1a2332 50%, #0a0e17 100%);
+$gradient-card: linear-gradient(145deg, #1a2332 0%, #111827 100%);
+$gradient-accent: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+$gradient-orange: linear-gradient(135deg, #fa8c16 0%, #d46b08 100%);
+$gradient-success: linear-gradient(135deg, #52c41a 0%, #389e0d 100%);
+
+// ── Shadows ──
+$shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
+$shadow-hover: 0 8px 32px rgba(24, 144, 255, 0.15);
+$shadow-glow-blue: 0 0 20px rgba(24, 144, 255, 0.3);
+$shadow-glow-orange: 0 0 20px rgba(250, 140, 22, 0.3);

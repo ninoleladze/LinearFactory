@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="LinearFactory.Api/LinearFactory.Api.csproj" />
+  <Project Path="LinearFactory.Application/LinearFactory.Application.csproj" />
+  <Project Path="LinearFactory.Domain/LinearFactory.Domain.csproj" />
+  <Project Path="LinearFactory.Infrastructure/LinearFactory.Infrastructure.csproj" />
+</Solution>

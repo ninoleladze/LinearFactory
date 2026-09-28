@@ -1,0 +1,8 @@
+.app-container { height: 100vh; }
+.app-sidenav { width: 240px; }
+.sidenav-header { display: flex; align-items: center; gap: 8px; padding: 16px; font-size: 1.2rem; font-weight: 500; }
+.nav-section-title { padding: 8px 16px 4px; font-size: 0.75rem; font-weight: 500; color: rgba(0,0,0,0.54); text-transform: uppercase; letter-spacing: 0.5px; }
+.active-link { background: rgba(0,0,0,0.08); }
+.toolbar-spacer { flex: 1; }
+.user-name { margin-right: 8px; }
+.content-area { padding: 24px; }
