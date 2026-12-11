@@ -270,12 +270,12 @@ export class SalesFormComponent implements OnInit {
   onSubmit(): void {
     this.loading.set(true);
     const raw = this.headerForm.getRawValue();
+    // Matches CreateSalesOrderCommand on the API; prices are resolved server-side from the active price list
     const dto = {
       customerId: raw.customerId,
-      expectedDeliveryDate: raw.expectedDeliveryDate?.toISOString(),
+      orderDate: new Date().toISOString(),
       notes: raw.notes,
-      totalAmount: this.orderTotal(),
-      items: this.items().map(i => ({ productId: i.productId, quantity: i.quantity, unitPrice: i.unitPrice, totalPrice: i.quantity * i.unitPrice }))
+      items: this.items().map(i => ({ productId: i.productId, quantity: i.quantity, discount: 0 }))
     };
     this.svc.create(dto).subscribe({
       next: () => { this.msg.success('Order placed'); this.router.navigate(['/sales']); },

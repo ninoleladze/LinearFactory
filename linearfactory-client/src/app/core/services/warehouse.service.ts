@@ -1,3 +1,4 @@
+import { Payload } from '../models/payload.model';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -13,8 +14,8 @@ export class WarehouseService {
 
   getAll(): Observable<Warehouse[]> { return this.http.get<Warehouse[]>(this.apiUrl); }
   getById(id: number): Observable<Warehouse> { return this.http.get<Warehouse>(`${this.apiUrl}/${id}`); }
-  create(dto: Partial<Warehouse>): Observable<Warehouse> { return this.http.post<Warehouse>(this.apiUrl, dto); }
-  update(id: number, dto: Partial<Warehouse>): Observable<void> { return this.http.put<void>(`${this.apiUrl}/${id}`, dto); }
+  create(dto: Payload<Warehouse>): Observable<Warehouse> { return this.http.post<Warehouse>(this.apiUrl, dto); }
+  update(id: number, dto: Payload<Warehouse>): Observable<void> { return this.http.put<void>(`${this.apiUrl}/${id}`, dto); }
   delete(id: number): Observable<void> { return this.http.delete<void>(`${this.apiUrl}/${id}`); }
 
   getInventory(id: number): Observable<InventoryItem[]> {

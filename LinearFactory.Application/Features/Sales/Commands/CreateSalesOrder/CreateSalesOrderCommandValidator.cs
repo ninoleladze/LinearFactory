@@ -7,7 +7,7 @@ public class CreateSalesOrderCommandValidator : AbstractValidator<CreateSalesOrd
     public CreateSalesOrderCommandValidator()
     {
         RuleFor(x => x.CustomerId).GreaterThan(0);
-        RuleFor(x => x.ShippingAddressId).GreaterThan(0);
+        RuleFor(x => x.ShippingAddressId).GreaterThan(0).When(x => x.ShippingAddressId.HasValue);
         RuleFor(x => x.Items).NotEmpty();
         RuleForEach(x => x.Items).ChildRules(item =>
         {

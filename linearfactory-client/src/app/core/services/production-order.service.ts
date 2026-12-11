@@ -1,3 +1,4 @@
+import { Payload } from '../models/payload.model';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -12,8 +13,8 @@ export class ProductionOrderService {
 
   getAll(): Observable<ProductionOrder[]> { return this.http.get<ProductionOrder[]>(this.apiUrl); }
   getById(id: number): Observable<ProductionOrder> { return this.http.get<ProductionOrder>(`${this.apiUrl}/${id}`); }
-  create(dto: Partial<ProductionOrder>): Observable<ProductionOrder> { return this.http.post<ProductionOrder>(this.apiUrl, dto); }
-  update(id: number, dto: Partial<ProductionOrder>): Observable<void> { return this.http.put<void>(`${this.apiUrl}/${id}`, dto); }
+  create(dto: Payload<ProductionOrder>): Observable<ProductionOrder> { return this.http.post<ProductionOrder>(this.apiUrl, dto); }
+  update(id: number, dto: Payload<ProductionOrder>): Observable<void> { return this.http.put<void>(`${this.apiUrl}/${id}`, dto); }
   delete(id: number): Observable<void> { return this.http.delete<void>(`${this.apiUrl}/${id}`); }
 
   updateStatus(id: number, dto: { status: string }): Observable<void> {

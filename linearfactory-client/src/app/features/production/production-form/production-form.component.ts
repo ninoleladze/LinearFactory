@@ -1,3 +1,4 @@
+import { Observable } from 'rxjs';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
@@ -153,7 +154,7 @@ export class ProductionFormComponent implements OnInit {
       plannedStartDate: raw.plannedStartDate?.toISOString(),
       plannedEndDate: raw.plannedEndDate?.toISOString()
     };
-    const req = this.isEdit() ? this.svc.update(this.editId()!, dto) : this.svc.create(dto);
+    const req: Observable<unknown> = this.isEdit() ? this.svc.update(this.editId()!, dto) : this.svc.create(dto);
     req.subscribe({
       next: () => { this.msg.success(this.isEdit() ? 'Updated' : 'Order created'); this.router.navigate(['/production']); },
       error: () => { this.msg.error('Save failed'); this.loading.set(false); }

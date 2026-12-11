@@ -143,7 +143,7 @@ export class MaintenanceFormComponent implements OnInit {
       maintenanceDate: raw.maintenanceDate?.toISOString(),
       nextScheduledDate: raw.nextScheduledDate?.toISOString()
     };
-    this.svc.create(dto).subscribe({
+    this.svc.createRecord(dto).subscribe({
       next: () => { this.msg.success('Service record logged'); this.router.navigate(['/maintenance']); },
       error: () => { this.msg.error('Save failed'); this.loading.set(false); }
     });

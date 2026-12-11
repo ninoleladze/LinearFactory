@@ -1,3 +1,4 @@
+import { Payload } from '../models/payload.model';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -12,8 +13,8 @@ export class PaymentService {
 
   getAll(): Observable<Payment[]> { return this.http.get<Payment[]>(this.apiUrl); }
   getById(id: number): Observable<Payment> { return this.http.get<Payment>(`${this.apiUrl}/${id}`); }
-  create(dto: Partial<Payment>): Observable<Payment> { return this.http.post<Payment>(this.apiUrl, dto); }
-  update(id: number, dto: Partial<Payment>): Observable<void> { return this.http.put<void>(`${this.apiUrl}/${id}`, dto); }
+  create(dto: Payload<Payment>): Observable<Payment> { return this.http.post<Payment>(this.apiUrl, dto); }
+  update(id: number, dto: Payload<Payment>): Observable<void> { return this.http.put<void>(`${this.apiUrl}/${id}`, dto); }
   delete(id: number): Observable<void> { return this.http.delete<void>(`${this.apiUrl}/${id}`); }
 
   refund(dto: { paymentId: number; amount: number; reason?: string }): Observable<void> {

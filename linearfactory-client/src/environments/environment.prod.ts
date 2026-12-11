@@ -1,5 +1,7 @@
 export const environment = {
   production: true,
-  apiUrl: '/api',
-  hubUrl: '/hubs'
+  apiUrl: 'https://linearfactory-api.onrender.com/api',
+  hubUrl: 'https://linearfactory-api.onrender.com/hubs',
+  appName: 'LinearFactory',
+  factoryName: 'AutoLine Manufacturing'
 };

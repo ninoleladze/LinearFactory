@@ -1,3 +1,4 @@
+import { Payload } from '../models/payload.model';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -10,7 +11,7 @@ export class QualityService {
 
   constructor(private http: HttpClient) {}
 
-  createInspection(dto: Partial<QualityInspection>): Observable<QualityInspection> {
+  createInspection(dto: Payload<QualityInspection>): Observable<QualityInspection> {
     return this.http.post<QualityInspection>(this.apiUrl, dto);
   }
 

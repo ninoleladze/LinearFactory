@@ -30,6 +30,15 @@ public class CreateSalesOrderCommandHandler : IRequestHandler<CreateSalesOrderCo
             .Where(pl => pl.IsActive && pl.ValidFrom <= today && pl.ValidTo >= today)
             .FirstOrDefaultAsync(cancellationToken);
 
+        // Use the given shipping address, otherwise the customer's default (or first) one
+        var shippingAddressId = request.ShippingAddressId
+            ?? await _context.ShippingAddresses
+                .Where(a => a.CustomerId == request.CustomerId)
+                .OrderByDescending(a => a.IsDefault)
+                .Select(a => (int?)a.Id)
+                .FirstOrDefaultAsync(cancellationToken)
+            ?? throw new BadRequestException("The customer has no shipping address.");
+
         var orderItems = new List<SalesOrderItem>();
 
         foreach (var itemReq in request.Items)
@@ -68,8 +77,8 @@ public class CreateSalesOrderCommandHandler : IRequestHandler<CreateSalesOrderCo
         var order = new SalesOrder
         {
             CustomerId = request.CustomerId,
-            ShippingAddressId = request.ShippingAddressId,
-            OrderDate = request.OrderDate,
+            ShippingAddressId = shippingAddressId,
+            OrderDate = request.OrderDate ?? today,
             OrderNumber = orderNumber,
             Notes = request.Notes,
             SubTotal = subTotal,

@@ -1,3 +1,4 @@
+import { Observable } from 'rxjs';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
@@ -80,9 +81,9 @@ export class DepartmentFormComponent implements OnInit {
     if (this.form.invalid) { this.form.markAllAsTouched(); return; }
     this.loading.set(true);
     const dto = this.form.getRawValue();
-    const req = this.isEdit()
+    const req: Observable<unknown> = this.isEdit()
       ? this.svc.update(this.editId()!, dto)
-      : this.svc.create(dto).pipe();
+      : this.svc.create(dto);
     req.subscribe({
       next: () => { this.msg.success(this.isEdit() ? 'Updated' : 'Created'); this.router.navigate(['/departments']); },
       error: () => { this.msg.error('Save failed'); this.loading.set(false); }

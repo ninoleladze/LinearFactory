@@ -34,3 +34,10 @@ export interface SalesReport {
   totalRevenue: number;
   averageOrderValue: number;
 }
+export interface CreateSalesOrderRequest {
+  customerId: number | null;
+  shippingAddressId?: number | null;
+  orderDate?: string;
+  notes?: string | null;
+  items: { productId: number; quantity: number; discount: number }[];
+}

@@ -1,3 +1,4 @@
+import { Payload } from '../models/payload.model';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -10,7 +11,7 @@ export class MaintenanceService {
 
   constructor(private http: HttpClient) {}
 
-  createRecord(dto: Partial<MaintenanceRecord>): Observable<MaintenanceRecord> {
+  createRecord(dto: Payload<MaintenanceRecord>): Observable<MaintenanceRecord> {
     return this.http.post<MaintenanceRecord>(this.apiUrl, dto);
   }
 
