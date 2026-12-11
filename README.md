@@ -37,6 +37,30 @@ customers, sales orders, invoices and payments. Every screen has real data from 
 
 ---
 
+## 📸 Screenshots
+
+![Dashboard: KPIs, assembly pipeline and live station status](docs/screenshots/dashboard.png)
+
+<table>
+  <tr>
+    <td width="50%"><b>Production orders</b><br/><img src="docs/screenshots/production.png" alt="Production orders"/></td>
+    <td width="50%"><b>Machines (factory floor)</b><br/><img src="docs/screenshots/machines.png" alt="Machines"/></td>
+  </tr>
+  <tr>
+    <td><b>Inventory with low-stock levels</b><br/><img src="docs/screenshots/inventory.png" alt="Inventory"/></td>
+    <td><b>Product catalog</b><br/><img src="docs/screenshots/products.png" alt="Products"/></td>
+  </tr>
+  <tr>
+    <td><b>Sales orders</b><br/><img src="docs/screenshots/sales.png" alt="Sales orders"/></td>
+    <td><b>Invoices and balances</b><br/><img src="docs/screenshots/invoices.png" alt="Invoices"/></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><b>Sign in</b><br/><img src="docs/screenshots/login.png" alt="Login" width="70%"/></td>
+  </tr>
+</table>
+
+---
+
 ## ✨ What it does
 
 | Module | What it manages |

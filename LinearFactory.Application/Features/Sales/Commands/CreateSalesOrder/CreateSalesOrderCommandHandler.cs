@@ -72,7 +72,7 @@ public class CreateSalesOrderCommandHandler : IRequestHandler<CreateSalesOrderCo
         var totalAmount = subTotal + taxAmount;
 
         var orderCount = await _context.SalesOrders.CountAsync(cancellationToken);
-        var orderNumber = $"SO-{today.Year}-{(orderCount + 1):D6}";
+        var orderNumber = $"SO-{today.Year}-{(orderCount + 1):D4}";
 
         var order = new SalesOrder
         {
